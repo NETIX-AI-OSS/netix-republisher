@@ -40,7 +40,7 @@ RUN --mount=type=cache,id=republisher-registry-${TARGETARCH},target=/usr/local/c
     install -d -o 65532 -g 65532 /out/data
 
 # ---- runtime stage ---------------------------------------------------------
-FROM gcr.io/distroless/static-debian12:nonroot
+FROM gcr.io/distroless/static-debian13:nonroot
 
 COPY --from=build /out/republisherd /usr/local/bin/republisherd
 COPY --from=build --chown=65532:65532 /out/data /data
