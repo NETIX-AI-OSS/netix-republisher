@@ -887,9 +887,9 @@ checksum = "8f1fe948ff07f4bd06c30984e69f5b4899c516a3ef74f34df92a2df2ab535495"
 
 [[package]]
 name = "bytes"
-version = "1.11.1"
+version = "1.12.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1e748733b7cbc798e1434b6ac524f0c1ff2ab456fe201501e6497c8417a4fc33"
+checksum = "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c"
 
 [[package]]
 name = "c_linked_list"
@@ -2769,6 +2769,58 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682"
 
 [[package]]
+name = "jiff"
+version = "1.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9d5393684dfd5427b4d4082e58d89fcbf1d7ed781ccb099fa4abd2274a77c2ec"
+dependencies = [
+ "jiff-core",
+ "jiff-static",
+ "jiff-tzdb-platform",
+ "log",
+ "portable-atomic",
+ "portable-atomic-util",
+ "serde_core",
+ "windows-link",
+]
+
+[[package]]
+name = "jiff-core"
+version = "1.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b1f918f02a7e79250969f68b51dd20caaf737427f9d48d66067690338cbce62c"
+dependencies = [
+ "log",
+]
+
+[[package]]
+name = "jiff-static"
+version = "1.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b59343d353d716f83000dd6cb7aad197cdb44001e4ada78d71f93d4e57bb851b"
+dependencies = [
+ "jiff-core",
+ "proc-macro2",
+ "quote",
+ "syn 3.0.10",
+]
+
+[[package]]
+name = "jiff-tzdb"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "12e71a1b68a875a44a33bb7a1dd84392cb77145a3367a552a3cfe6a4f5cf3afc"
+
+[[package]]
+name = "jiff-tzdb-platform"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "dc65b284afcfa8f6cf189c7274c805505314a7ab975c60e1f548bff56525420e"
+dependencies = [
+ "jiff-tzdb",
+]
+
+[[package]]
 name = "jni"
 version = "0.22.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4024,7 +4076,7 @@ dependencies = [
 [[package]]
 name = "proto-api"
 version = "0.1.0"
-source = "git+https://github.com/NETIX-AI-OSS/netix-protocol-core?tag=v0.1.7-core#3363f7211c39eec13d3c6e14ccc1b06c09486cb1"
+source = "git+https://github.com/NETIX-AI-OSS/netix-protocol-core?tag=v0.1.8-core#cfd964f92335df1d9e6e184155475d4fe0ceca1b"
 dependencies = [
  "serde",
  "serde_json",
@@ -4033,14 +4085,16 @@ dependencies = [
 [[package]]
 name = "proto-bacnet"
 version = "0.1.0"
-source = "git+https://github.com/NETIX-AI-OSS/netix-protocol-core?tag=v0.1.7-core#3363f7211c39eec13d3c6e14ccc1b06c09486cb1"
+source = "git+https://github.com/NETIX-AI-OSS/netix-protocol-core?tag=v0.1.8-core#cfd964f92335df1d9e6e184155475d4fe0ceca1b"
 dependencies = [
  "anyhow",
  "async-trait",
  "bacnet-client",
+ "bacnet-encoding",
  "bacnet-services",
  "bacnet-transport",
  "bacnet-types",
+ "bytes",
  "futures-util",
  "log",
  "proto-api",
@@ -4052,7 +4106,7 @@ dependencies = [
 [[package]]
 name = "proto-modbus"
 version = "0.1.0"
-source = "git+https://github.com/NETIX-AI-OSS/netix-protocol-core?tag=v0.1.7-core#3363f7211c39eec13d3c6e14ccc1b06c09486cb1"
+source = "git+https://github.com/NETIX-AI-OSS/netix-protocol-core?tag=v0.1.8-core#cfd964f92335df1d9e6e184155475d4fe0ceca1b"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -4068,7 +4122,7 @@ dependencies = [
 [[package]]
 name = "proto-opcua"
 version = "0.1.0"
-source = "git+https://github.com/NETIX-AI-OSS/netix-protocol-core?tag=v0.1.7-core#3363f7211c39eec13d3c6e14ccc1b06c09486cb1"
+source = "git+https://github.com/NETIX-AI-OSS/netix-protocol-core?tag=v0.1.8-core#cfd964f92335df1d9e6e184155475d4fe0ceca1b"
 dependencies = [
  "anyhow",
  "async-opcua",
@@ -4392,15 +4446,15 @@ checksum = "19b30a45b0cd0bcca8037f3d0dc3421eaf95327a17cad11964fb8179b4fc4832"
 [[package]]
 name = "republish-core"
 version = "0.1.0"
-source = "git+https://github.com/NETIX-AI-OSS/netix-protocol-core?tag=v0.1.7-core#3363f7211c39eec13d3c6e14ccc1b06c09486cb1"
+source = "git+https://github.com/NETIX-AI-OSS/netix-protocol-core?tag=v0.1.8-core#cfd964f92335df1d9e6e184155475d4fe0ceca1b"
 dependencies = [
  "anyhow",
  "async-trait",
- "chrono",
  "crossbeam-channel",
  "directories",
  "get_if_addrs",
  "iced",
+ "jiff",
  "log",
  "proto-api",
  "rumqttc-v4-next",
