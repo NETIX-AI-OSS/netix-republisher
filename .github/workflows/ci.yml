@@ -61,7 +61,8 @@ jobs:
       group: e2e-worker
       labels: [build-only]
     container: rust:1.96.0-bookworm
-    timeout-minutes: 30
+    # Cold ARM64 builds run past 30 min here too.
+    timeout-minutes: 90
     steps:
       - name: Install container build tools
         run: |
