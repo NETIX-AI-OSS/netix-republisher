@@ -22,6 +22,8 @@ permissions:
 
 jobs:
   build:
+    # Fork pull requests never reach the self-hosted runners (CI-01).
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     name: Build ${{ matrix.platform }}
     runs-on:
       group: e2e-worker
@@ -124,7 +126,8 @@ jobs:
 
   merge:
     name: Publish multi-arch manifest
-    if: github.event_name != 'pull_request'
+    # Fork pull requests never reach the self-hosted runners (CI-01).
+    if: ${{ (github.event_name != 'pull_request') && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
     needs: build
     runs-on:
       group: e2e-worker
