@@ -35,6 +35,7 @@ jobs:
           toolchain: stable
           components: rustfmt, clippy
       - uses: Swatinem/rust-cache@42dc69e1aa15d09112580998cf2ef0119e2e91ae # v2
+        if: ${{ runner.environment == 'github-hosted' }}
       - name: Install Linux build dependencies (iced GUI)
         run: |
           apt-get update
@@ -80,6 +81,7 @@ jobs:
           toolchain: stable
           components: rustfmt, clippy
       - uses: Swatinem/rust-cache@42dc69e1aa15d09112580998cf2ef0119e2e91ae # v2
+        if: ${{ runner.environment == 'github-hosted' }}
       # Deliberately no iced/windowing apt packages for the container build.
       - name: Clippy (web)
         run: cargo clippy --locked --no-default-features --features web --all-targets -- -D warnings
