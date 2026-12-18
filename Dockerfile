@@ -10,7 +10,7 @@
 # Modbus TCP and OPC UA work on ordinary bridge networking.
 
 # ---- build stage -----------------------------------------------------------
-FROM rust:1-alpine AS build
+FROM rust:1-alpine@sha256:68c96a48cf7f805dc474b7f73379b03b79753d9894bf35d2fbdfa5c59b06e8b0 AS build
 ARG TARGETARCH
 
 # build-base/cmake/perl/linux-headers: required to compile the rustls crypto
@@ -40,7 +40,7 @@ RUN --mount=type=cache,id=republisher-registry-${TARGETARCH},target=/usr/local/c
     install -d -o 65532 -g 65532 /out/data
 
 # ---- runtime stage ---------------------------------------------------------
-FROM gcr.io/distroless/static-debian13:nonroot
+FROM gcr.io/distroless/static-debian13:nonroot@sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5
 
 COPY --from=build /out/republisherd /usr/local/bin/republisherd
 COPY --from=build --chown=65532:65532 /out/data /data
