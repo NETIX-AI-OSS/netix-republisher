@@ -10,7 +10,7 @@
 
 ```bash
 cargo fmt --all -- --check
-cargo clippy --all-targets
+cargo clippy --locked --all-targets -- -D warnings
 cargo test --locked
 cargo build --release
 ```
